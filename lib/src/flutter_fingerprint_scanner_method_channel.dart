@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+
 import 'models/fingerprint_result.dart';
 import 'models/scanner_status.dart';
 import 'models/scanner_config.dart';
