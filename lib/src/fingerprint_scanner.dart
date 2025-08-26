@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'models/fingerprint_result.dart';
 import 'models/scanner_status.dart';
 import 'models/scanner_config.dart';
@@ -65,6 +66,7 @@ class FingerprintScanner {
       return await FlutterFingerprintScannerPlatform.instance
           .isBiometricAvailable();
     } catch (e) {
+      debugPrint('Error checking biometric availability: $e');
       return false;
     }
   }
@@ -75,6 +77,7 @@ class FingerprintScanner {
       return await FlutterFingerprintScannerPlatform.instance
           .getAvailableDevices();
     } catch (e) {
+      debugPrint('Error getting available devices: $e');
       return [];
     }
   }
@@ -119,6 +122,7 @@ class FingerprintScanner {
       
       return result;
     } catch (e) {
+      debugPrint('Error stopping scan: $e');
       return false;
     }
   }
@@ -132,6 +136,7 @@ class FingerprintScanner {
       return await FlutterFingerprintScannerPlatform.instance
           .compareTemplates(template1, template2);
     } catch (e) {
+      debugPrint('Error comparing templates: $e');
       return 0.0;
     }
   }
@@ -148,6 +153,7 @@ class FingerprintScanner {
       
       return result;
     } catch (e) {
+      debugPrint('Error setting config: $e');
       return false;
     }
   }
@@ -158,6 +164,7 @@ class FingerprintScanner {
       return await FlutterFingerprintScannerPlatform.instance
           .getDeviceInfo();
     } catch (e) {
+      debugPrint('Error getting device info: $e');
       return {};
     }
   }
@@ -184,9 +191,10 @@ class FingerprintScanner {
       if (result) {
         _updateStatus(ScannerStatus.notInitialized);
       }
-      
+      _statusController.close();
       return result;
     } catch (e) {
+      debugPrint('Error disposing scanner: $e');
       return false;
     }
   }
@@ -199,8 +207,4 @@ class FingerprintScanner {
     }
   }
 
-  /// Close the status stream controller
-  void closeStatusStream() {
-    _statusController.close();
-  }
 }

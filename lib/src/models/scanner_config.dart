@@ -1,5 +1,7 @@
+import 'package:equatable/equatable.dart';
+
 /// Configuration options for the fingerprint scanner
-class ScannerConfig {
+class ScannerConfig extends Equatable {
   /// Timeout for scanning operations in milliseconds
   final int timeoutMs;
   
@@ -49,7 +51,7 @@ class ScannerConfig {
       imageWidth: map['imageWidth'],
       imageHeight: map['imageHeight'],
       imageDpi: map['imageDpi'],
-      scannerType: ScannerType.fromString(map['scannerType'] ?? 'auto'),
+      scannerType: ScannerTypeExtension.fromString(map['scannerType'] ?? 'auto'),
       vendorOptions: map['vendorOptions'],
     );
   }
@@ -68,6 +70,43 @@ class ScannerConfig {
       'vendorOptions': vendorOptions,
     };
   }
+
+  ScannerConfig copyWith({
+    int? timeoutMs,
+    int? qualityThreshold,
+    bool? captureImage,
+    bool? generateTemplate,
+    int? imageWidth,
+    int? imageHeight,
+    int? imageDpi,
+    ScannerType? scannerType,
+    Map<String, dynamic>? vendorOptions,
+  }) {
+    return ScannerConfig(
+      timeoutMs: timeoutMs ?? this.timeoutMs,
+      qualityThreshold: qualityThreshold ?? this.qualityThreshold,
+      captureImage: captureImage ?? this.captureImage,
+      generateTemplate: generateTemplate ?? this.generateTemplate,
+      imageWidth: imageWidth ?? this.imageWidth,
+      imageHeight: imageHeight ?? this.imageHeight,
+      imageDpi: imageDpi ?? this.imageDpi,
+      scannerType: scannerType ?? this.scannerType,
+      vendorOptions: vendorOptions ?? this.vendorOptions,
+    );
+  }
+
+  @override
+  List<Object?> get props => [
+        timeoutMs,
+        qualityThreshold,
+        captureImage,
+        generateTemplate,
+        imageWidth,
+        imageHeight,
+        imageDpi,
+        scannerType,
+        vendorOptions,
+      ];
 }
 
 /// Supported scanner types
@@ -87,19 +126,6 @@ enum ScannerType {
 
 /// Extension for ScannerType
 extension ScannerTypeExtension on ScannerType {
-  String get name {
-    switch (this) {
-      case ScannerType.auto:
-        return 'auto';
-      case ScannerType.aratek:
-        return 'aratek';
-      case ScannerType.androidBiometric:
-        return 'android_biometric';
-      case ScannerType.generic:
-        return 'generic';
-    }
-  }
-
   static ScannerType fromString(String type) {
     switch (type) {
       case 'auto':
