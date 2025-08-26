@@ -126,6 +126,19 @@ enum ScannerType {
 
 /// Extension for ScannerType
 extension ScannerTypeExtension on ScannerType {
+  String get name {
+    switch (this) {
+      case ScannerType.auto:
+        return 'auto';
+      case ScannerType.aratek:
+        return 'aratek';
+      case ScannerType.androidBiometric:
+        return 'android_biometric';
+      case ScannerType.generic:
+        return 'generic';
+    }
+  }
+
   static ScannerType fromString(String type) {
     switch (type) {
       case 'auto':
@@ -133,6 +146,7 @@ extension ScannerTypeExtension on ScannerType {
       case 'aratek':
         return ScannerType.aratek;
       case 'android_biometric':
+      case 'androidBiometric':
         return ScannerType.androidBiometric;
       case 'generic':
         return ScannerType.generic;

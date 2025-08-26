@@ -26,7 +26,7 @@ Add this to your package's `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  fingerprint_android_scanner: ^0.0.1
+  fingerprint_android_scanner: ^0.1.0
 ```
 
 Then, run `flutter pub get`.
