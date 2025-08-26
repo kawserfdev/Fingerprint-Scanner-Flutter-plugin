@@ -1,5 +1,7 @@
+import 'package:equatable/equatable.dart';
+
 /// Represents the result of a fingerprint scanning operation
-class FingerprintResult {
+class FingerprintResult extends Equatable {
   /// Whether the scan was successful
   final bool success;
   
@@ -56,6 +58,37 @@ class FingerprintResult {
       'rawData': rawData,
     };
   }
+
+  FingerprintResult copyWith({
+    bool? success,
+    String? errorMessage,
+    String? imageData,
+    String? templateData,
+    int? qualityScore,
+    String? scanId,
+    Map<String, dynamic>? rawData,
+  }) {
+    return FingerprintResult(
+      success: success ?? this.success,
+      errorMessage: errorMessage ?? this.errorMessage,
+      imageData: imageData ?? this.imageData,
+      templateData: templateData ?? this.templateData,
+      qualityScore: qualityScore ?? this.qualityScore,
+      scanId: scanId ?? this.scanId,
+      rawData: rawData ?? this.rawData,
+    );
+  }
+
+  @override
+  List<Object?> get props => [
+        success,
+        errorMessage,
+        imageData,
+        templateData,
+        qualityScore,
+        scanId,
+        rawData,
+      ];
 
   @override
   String toString() {

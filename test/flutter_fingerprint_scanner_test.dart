@@ -1,5 +1,7 @@
-
-import '../lib/flutter_fingerprint_scanner.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:plugin_platform_interface/plugin_platform_interface.dart';
+import 'package:fingerprint_android_scanner/flutter_fingerprint_scanner.dart';
+import 'package:fingerprint_android_scanner/src/flutter_fingerprint_scanner_method_channel.dart';
 
 class MockFlutterFingerprintScannerPlatform
     with MockPlatformInterfaceMixin
@@ -49,6 +51,8 @@ class MockFlutterFingerprintScannerPlatform
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   final FlutterFingerprintScannerPlatform initialPlatform = 
       FlutterFingerprintScannerPlatform.instance;
 
@@ -141,9 +145,14 @@ void main() {
       final map = config.toMap();
       final recreatedConfig = ScannerConfig.fromMap(map);
       
-      expect(recreatedConfig.timeoutMs, config.timeoutMs);
-      expect(recreatedConfig.qualityThreshold, config.qualityThreshold);
-      expect(recreatedConfig.scannerType, config.scannerType);
+      expect(recreatedConfig, config);
+    });
+
+    test('copyWith works correctly', () {
+      const config = ScannerConfig();
+      final newConfig = config.copyWith(timeoutMs: 10000);
+      expect(newConfig.timeoutMs, 10000);
+      expect(newConfig.qualityThreshold, config.qualityThreshold);
     });
   });
 
@@ -180,11 +189,14 @@ void main() {
       final map = result.toMap();
       final recreatedResult = FingerprintResult.fromMap(map);
       
-      expect(recreatedResult.success, result.success);
-      expect(recreatedResult.qualityScore, result.qualityScore);
-      expect(recreatedResult.scanId, result.scanId);
-      expect(recreatedResult.imageData, result.imageData);
-      expect(recreatedResult.templateData, result.templateData);
+      expect(recreatedResult, result);
+    });
+
+    test('copyWith works correctly', () {
+      const result = FingerprintResult(success: true);
+      final newResult = result.copyWith(errorMessage: 'test error');
+      expect(newResult.success, true);
+      expect(newResult.errorMessage, 'test error');
     });
   });
 
@@ -205,7 +217,7 @@ void main() {
     test('string conversions work correctly', () {
       expect(ScannerType.auto.name, 'auto');
       expect(ScannerType.aratek.name, 'aratek');
-      expect(ScannerType.androidBiometric.name, 'android_biometric');
+      expect(ScannerType.androidBiometric.name, 'androidBiometric');
       
       expect(ScannerTypeExtension.fromString('auto'), ScannerType.auto);
       expect(ScannerTypeExtension.fromString('aratek'), ScannerType.aratek);

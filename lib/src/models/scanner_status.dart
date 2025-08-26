@@ -24,25 +24,6 @@ enum ScannerStatus {
 
 /// Extension to convert ScannerStatus to/from string
 extension ScannerStatusExtension on ScannerStatus {
-  String get name {
-    switch (this) {
-      case ScannerStatus.notInitialized:
-        return 'not_initialized';
-      case ScannerStatus.initializing:
-        return 'initializing';
-      case ScannerStatus.ready:
-        return 'ready';
-      case ScannerStatus.scanning:
-        return 'scanning';
-      case ScannerStatus.error:
-        return 'error';
-      case ScannerStatus.disconnected:
-        return 'disconnected';
-      case ScannerStatus.busy:
-        return 'busy';
-    }
-  }
-
   static ScannerStatus fromString(String status) {
     switch (status) {
       case 'not_initialized':
