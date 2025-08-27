@@ -1,10 +1,10 @@
-// package com.kawser.fingerprint_android_scanner_example
+// package com.kawser.flutter_fingerprint_example
 
 // import io.flutter.embedding.android.FlutterActivity
 
 // class MainActivity : FlutterActivity()
 
-package com.kawser.fingerprint_android_scanner_example
+package com.kawser.flutter_fingerprint_example
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 

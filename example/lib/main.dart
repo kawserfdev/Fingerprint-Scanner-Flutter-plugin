@@ -1,5 +1,5 @@
-import 'package:fingerprint_android_scanner/flutter_fingerprint_scanner.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_fingerprint/flutter_fingerprint_scanner.dart';
 
 void main() {
   runApp(const MyApp());
@@ -36,7 +36,7 @@ class _FingerprintScannerDemoState extends State<FingerprintScannerDemo> {
   bool _isScanning = false;
   List<String> _availableDevices = [];
   Map<String, dynamic> _deviceInfo = {};
-  ScannerType _selectedScannerType = ScannerType.aratek; // Default to Aratek
+  ScannerType _selectedScannerType = ScannerType.androidBiometric; 
 
   @override
   void initState() {
