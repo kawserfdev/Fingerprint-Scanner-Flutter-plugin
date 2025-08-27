@@ -1,6 +1,6 @@
-# Fingerprint Android Scanner
+# Fingerprint Scanner
 
-[![pub package](https://img.shields.io/pub/v/fingerprint_android_scanner.svg)](https://pub.dev/packages/fingerprint_android_scanner)
+[![pub package](https://img.shields.io/pub/v/flutter_fingerprint.svg)](https://pub.dev/packages/flutter_fingerprint)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 A comprehensive Flutter plugin for fingerprint scanning. It provides an easy-to-use API for fingerprint authentication and supports various fingerprint devices, including Aratek scanners.
@@ -26,7 +26,7 @@ Add this to your package's `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  fingerprint_android_scanner: ^0.0.1
+  flutter_fingerprint: ^0.0.1
 ```
 
 Then, run `flutter pub get`.
@@ -37,7 +37,7 @@ Here's a simple example of how to use the plugin:
 
 ```dart
 import 'package:flutter/material.dart';
-import 'package:fingerprint_android_scanner/fingerprint_android_scanner.dart';
+import 'package:flutter_fingerprint/flutter_fingerprint.dart';
 
 void main() {
   runApp(MyApp());

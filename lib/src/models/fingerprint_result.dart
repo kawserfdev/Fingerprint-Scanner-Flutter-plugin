@@ -34,17 +34,17 @@ class FingerprintResult extends Equatable {
   });
 
   /// Creates a FingerprintResult from a map
-  factory FingerprintResult.fromMap(Map<String, dynamic> map) {
-    return FingerprintResult(
-      success: map['success'] ?? false,
-      errorMessage: map['errorMessage'],
-      imageData: map['imageData'],
-      templateData: map['templateData'],
-      qualityScore: map['qualityScore'],
-      scanId: map['scanId'],
-      rawData: map['rawData'],
-    );
-  }
+factory FingerprintResult.fromMap(Map<String, dynamic> map) {
+  return FingerprintResult(
+    success: map['success'] ?? false,
+    errorMessage: map['errorMessage'] as String?,
+    imageData: map['imageData'] as String?,
+    templateData: map['templateData'] as String?,
+    qualityScore: map['qualityScore'] as int?,
+    scanId: map['scanId'] as String?,
+    rawData: (map['rawData'] as Map?)?.cast<String, dynamic>(),
+  );
+}
 
   /// Converts the FingerprintResult to a map
   Map<String, dynamic> toMap() {

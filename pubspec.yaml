@@ -1,9 +1,9 @@
-name: fingerprint_android_scanner
+name: flutter_fingerprint
 description: A comprehensive Flutter plugin for fingerprint scanning. It provides an easy-to-use API for fingerprint authentication and supports various fingerprint devices, including Aratek scanners.
 version: 0.0.1
-homepage: https://github.com/kawserahmed/fingerprint_android_scanner
-repository: https://github.com/kawserahmed/fingerprint_android_scanner
-issue_tracker: https://github.com/kawserahmed/fingerprint_android_scanner/issues
+homepage: https://github.com/kawserahmed/flutter_fingerprint
+repository: https://github.com/kawserahmed/flutter_fingerprint
+issue_tracker: https://github.com/kawserahmed/flutter_fingerprint/issues
 authors:
   - Kawser Ahmed <kawser.me.dev@gmail.com>
 environment:
@@ -12,29 +12,17 @@ environment:
 dependencies:
     flutter:
         sdk: flutter
-    # plugin_platform_interface: ^2.0.2
-    # provider_architecture: ^1.0.3
-    # responsive_builder: ^0.1.4
-    # provider: ^3.2.0
-    # logger: ^0.7.0+2
-    # get_it: ^3.0.3
-    # equatable: ^1.0.1
     plugin_platform_interface: ^2.1.8
-    #provider_architecture: ^1.1.0
-    #responsive_builder: ^0.1.4
-    #provider: ^6.1.5+1 # 3.2.0
-    #logger: ^2.6.1 #0.7.0+2
-    #get_it: ^8.2.0 #3.0.3
-    equatable: ^2.0.7 # 1.0.1
+    equatable: ^2.0.7
 dev_dependencies:
     flutter_test:
         sdk: flutter
-    flutter_lints: ^6.0.0 #5.0.0
+    flutter_lints: ^6.0.0 
 flutter:
     plugin:
         platforms:
             android:
-                package: com.kawser.fingerprint_android_scanner
+                package: com.kawser.flutter_fingerprint
                 pluginClass: FlutterFingerprintSdkPlugin
 
   # To add assets to your application, add an assets section, like this:

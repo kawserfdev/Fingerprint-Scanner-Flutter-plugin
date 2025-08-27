@@ -1,4 +1,4 @@
-package com.kawser.fingerprint_android_scanner
+package com.kawser.flutter_fingerprint
 
 import android.app.Activity
 import android.content.Context

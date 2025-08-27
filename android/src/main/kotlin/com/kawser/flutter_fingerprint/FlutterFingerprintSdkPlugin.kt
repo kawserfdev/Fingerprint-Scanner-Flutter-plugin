@@ -1,4 +1,4 @@
-package com.kawser.fingerprint_android_scanner
+package com.kawser.flutter_fingerprint
 
 import androidx.annotation.NonNull
 import io.flutter.embedding.engine.plugins.FlutterPlugin

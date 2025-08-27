@@ -1,4 +1,4 @@
-package com.kawser.fingerprint_android_scanner
+package com.kawser.flutter_fingerprint
 
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
