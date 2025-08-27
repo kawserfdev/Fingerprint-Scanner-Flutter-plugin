@@ -1,5 +1,6 @@
+//import 'package:fingerprint_android_scanner/flutter_fingerprint_scanner.dart';
+import 'package:fingerprint_android_scanner/flutter_fingerprint_scanner.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_fingerprint_scanner/flutter_fingerprint_scanner.dart';
 
 void main() {
   runApp(const MyApp());
@@ -30,7 +31,7 @@ class FingerprintScannerDemo extends StatefulWidget {
 
 class _FingerprintScannerDemoState extends State<FingerprintScannerDemo> {
   final FingerprintScanner _scanner = FingerprintScanner();
-  
+
   String _statusText = 'Not initialized';
   String _resultText = '';
   bool _isScanning = false;
@@ -114,7 +115,7 @@ class _FingerprintScannerDemoState extends State<FingerprintScannerDemo> {
 
     try {
       final result = await _scanner.scanFingerprint();
-      
+
       setState(() {
         if (result.success) {
           _resultText = '''
@@ -195,9 +196,7 @@ class _FingerprintScannerDemoState extends State<FingerprintScannerDemo> {
                 ),
               ),
             ),
-            
             const SizedBox(height: 16),
-            
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
@@ -212,8 +211,8 @@ class _FingerprintScannerDemoState extends State<FingerprintScannerDemo> {
                     if (_availableDevices.isEmpty)
                       const Text('No devices found')
                     else
-                      ..._availableDevices.map((device) => 
-                        Padding(
+                      ..._availableDevices.map(
+                        (device) => Padding(
                           padding: const EdgeInsets.symmetric(vertical: 4.0),
                           child: Row(
                             children: [
@@ -228,9 +227,7 @@ class _FingerprintScannerDemoState extends State<FingerprintScannerDemo> {
                 ),
               ),
             ),
-
             const SizedBox(height: 16),
-
             if (_deviceInfo.isNotEmpty)
               Card(
                 child: Padding(
@@ -243,8 +240,8 @@ class _FingerprintScannerDemoState extends State<FingerprintScannerDemo> {
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 8),
-                      ..._deviceInfo.entries.map((entry) =>
-                        Padding(
+                      ..._deviceInfo.entries.map(
+                        (entry) => Padding(
                           padding: const EdgeInsets.symmetric(vertical: 2.0),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -253,7 +250,8 @@ class _FingerprintScannerDemoState extends State<FingerprintScannerDemo> {
                                 width: 120,
                                 child: Text(
                                   '${entry.key}:',
-                                  style: const TextStyle(fontWeight: FontWeight.w500),
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.w500),
                                 ),
                               ),
                               Expanded(
@@ -267,24 +265,24 @@ class _FingerprintScannerDemoState extends State<FingerprintScannerDemo> {
                   ),
                 ),
               ),
-
             const SizedBox(height: 16),
-
             Row(
               children: [
                 Expanded(
                   child: ElevatedButton.icon(
-                    onPressed: _scanner.currentStatus == ScannerStatus.ready && !_isScanning
+                    onPressed: _scanner.currentStatus == ScannerStatus.ready &&
+                            !_isScanning
                         ? _scanFingerprint
                         : null,
-                    icon: _isScanning 
+                    icon: _isScanning
                         ? const SizedBox(
                             width: 20,
                             height: 20,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.fingerprint),
-                    label: Text(_isScanning ? 'Scanning...' : 'Scan Fingerprint'),
+                    label:
+                        Text(_isScanning ? 'Scanning...' : 'Scan Fingerprint'),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -294,9 +292,7 @@ class _FingerprintScannerDemoState extends State<FingerprintScannerDemo> {
                 ),
               ],
             ),
-
             const SizedBox(height: 16),
-
             if (_resultText.isNotEmpty)
               Card(
                 child: Padding(

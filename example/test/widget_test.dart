@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_fingerprint_scanner_example/main.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fingerprint_android_scanner_example/main.dart';
 
 void main() {
   testWidgets('Renders the demo page', (WidgetTester tester) async {
