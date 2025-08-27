@@ -1,4 +1,4 @@
-package com.example.flutter_fingerprint_scanner
+package com.kawser.fingerprint_android_scanner
 
 import androidx.annotation.NonNull
 import io.flutter.embedding.engine.plugins.FlutterPlugin
@@ -16,8 +16,8 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 import java.util.concurrent.Executor
 
-/** FlutterFingerprintScannerPlugin */
-class FlutterFingerprintScannerPlugin: FlutterPlugin, MethodCallHandler, ActivityAware {
+/** FlutterFingerprintSdkPlugin  */
+class FlutterFingerprintSdkPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
   private lateinit var channel: MethodChannel
   private var context: Context? = null
   private var activity: Activity? = null

@@ -1,5 +1,5 @@
+import 'package:fingerprint_android_scanner/flutter_fingerprint_scanner.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_fingerprint_scanner/flutter_fingerprint_scanner.dart';
 
 void main() {
   runApp(const MyApp());
@@ -30,12 +30,13 @@ class FingerprintScannerDemo extends StatefulWidget {
 
 class _FingerprintScannerDemoState extends State<FingerprintScannerDemo> {
   final FingerprintScanner _scanner = FingerprintScanner();
-  
+
   String _statusText = 'Not initialized';
   String _resultText = '';
   bool _isScanning = false;
   List<String> _availableDevices = [];
   Map<String, dynamic> _deviceInfo = {};
+  ScannerType _selectedScannerType = ScannerType.aratek; // Default to Aratek
 
   @override
   void initState() {
@@ -64,19 +65,22 @@ class _FingerprintScannerDemoState extends State<FingerprintScannerDemo> {
         return;
       }
 
-      // Initialize with custom configuration
-      const config = ScannerConfig(
+      // Initialize with Aratek scanner as default
+      final config = ScannerConfig(
         timeoutMs: 30000,
         qualityThreshold: 70,
         captureImage: true,
         generateTemplate: true,
-        scannerType: ScannerType.auto,
+        scannerType: _selectedScannerType, // Use Aratek as default
       );
 
       final success = await _scanner.initialize(config: config);
       if (success) {
         _getAvailableDevices();
         _getDeviceInfo();
+        setState(() {
+          _resultText = '🎯 Initialized with ${_selectedScannerType.name.toUpperCase()} scanner';
+        });
       }
     } catch (e) {
       setState(() {
@@ -107,22 +111,61 @@ class _FingerprintScannerDemoState extends State<FingerprintScannerDemo> {
     }
   }
 
+  Future<void> _changeScannerType(ScannerType newType) async {
+    if (newType == _selectedScannerType) return;
+
+    setState(() {
+      _selectedScannerType = newType;
+      _statusText = 'Switching to ${newType.name.toUpperCase()}...';
+    });
+
+    // Reinitialize with new scanner type
+    final config = ScannerConfig(
+      timeoutMs: 30000,
+      qualityThreshold: 70,
+      captureImage: true,
+      generateTemplate: true,
+      scannerType: newType,
+    );
+
+    try {
+      final success = await _scanner.setConfig(config);
+      if (success) {
+        await _getAvailableDevices();
+        await _getDeviceInfo();
+        setState(() {
+          _resultText = '✅ Switched to ${newType.name.toUpperCase()} scanner successfully!';
+        });
+      } else {
+        setState(() {
+          _resultText = '❌ Failed to switch to ${newType.name.toUpperCase()} scanner';
+        });
+      }
+    } catch (e) {
+      setState(() {
+        _resultText = '❌ Error switching scanner: $e';
+      });
+    }
+  }
+
   Future<void> _scanFingerprint() async {
     setState(() {
-      _resultText = 'Starting scan...';
+      
+      _resultText = 'Starting scan with ${_selectedScannerType.name.toUpperCase()} scanner...';
     });
 
     try {
       final result = await _scanner.scanFingerprint();
-      
+
       setState(() {
         if (result.success) {
           _resultText = '''
-✅ Scan Successful!
+✅ Scan Successful with ${_selectedScannerType.name.toUpperCase()}!
 📊 Quality Score: ${result.qualityScore ?? 'N/A'}
 🆔 Scan ID: ${result.scanId ?? 'N/A'}
 📷 Image Data: ${result.imageData != null ? '${result.imageData!.length} bytes' : 'Not captured'}
 🧬 Template Data: ${result.templateData != null ? '${result.templateData!.length} bytes' : 'Not generated'}
+🔧 Scanner Type: ${_selectedScannerType.name.toUpperCase()}
 📱 Raw Data: ${result.rawData?.toString() ?? 'Not available'}
           ''';
         } else {
@@ -191,11 +234,50 @@ class _FingerprintScannerDemoState extends State<FingerprintScannerDemo> {
                         ),
                       ],
                     ),
+                    const SizedBox(height: 12),
+                    Text(
+                      'Current Scanner: ${_selectedScannerType.name.toUpperCase()}',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w600,
+                        color: Colors.blue,
+                      ),
+                    ),
                   ],
                 ),
               ),
             ),
+            const SizedBox(height: 16),
             
+            // Scanner Type Selection Card
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Scanner Type Selection',
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 8.0,
+                      children: ScannerType.values.map((type) {
+                        final isSelected = type == _selectedScannerType;
+                        return FilterChip(
+                          label: Text(type.name.toUpperCase()),
+                          selected: isSelected,
+                          onSelected: (_) => _changeScannerType(type),
+                          backgroundColor: isSelected ? Colors.blue.shade100 : null,
+                          selectedColor: Colors.blue.shade200,
+                          checkmarkColor: Colors.blue.shade800,
+                        );
+                      }).toList(),
+                    ),
+                  ],
+                ),
+              ),
+            ),
             const SizedBox(height: 16),
             
             Card(
@@ -212,8 +294,8 @@ class _FingerprintScannerDemoState extends State<FingerprintScannerDemo> {
                     if (_availableDevices.isEmpty)
                       const Text('No devices found')
                     else
-                      ..._availableDevices.map((device) => 
-                        Padding(
+                      ..._availableDevices.map(
+                        (device) => Padding(
                           padding: const EdgeInsets.symmetric(vertical: 4.0),
                           child: Row(
                             children: [
@@ -228,9 +310,8 @@ class _FingerprintScannerDemoState extends State<FingerprintScannerDemo> {
                 ),
               ),
             ),
-
             const SizedBox(height: 16),
-
+            
             if (_deviceInfo.isNotEmpty)
               Card(
                 child: Padding(
@@ -243,8 +324,8 @@ class _FingerprintScannerDemoState extends State<FingerprintScannerDemo> {
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 8),
-                      ..._deviceInfo.entries.map((entry) =>
-                        Padding(
+                      ..._deviceInfo.entries.map(
+                        (entry) => Padding(
                           padding: const EdgeInsets.symmetric(vertical: 2.0),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -253,7 +334,8 @@ class _FingerprintScannerDemoState extends State<FingerprintScannerDemo> {
                                 width: 120,
                                 child: Text(
                                   '${entry.key}:',
-                                  style: const TextStyle(fontWeight: FontWeight.w500),
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.w500),
                                 ),
                               ),
                               Expanded(
@@ -267,24 +349,26 @@ class _FingerprintScannerDemoState extends State<FingerprintScannerDemo> {
                   ),
                 ),
               ),
-
             const SizedBox(height: 16),
-
+            
             Row(
               children: [
                 Expanded(
                   child: ElevatedButton.icon(
-                    onPressed: _scanner.currentStatus == ScannerStatus.ready && !_isScanning
+                    onPressed: _scanner.currentStatus == ScannerStatus.ready &&
+                            !_isScanning
                         ? _scanFingerprint
                         : null,
-                    icon: _isScanning 
+                    icon: _isScanning
                         ? const SizedBox(
                             width: 20,
                             height: 20,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.fingerprint),
-                    label: Text(_isScanning ? 'Scanning...' : 'Scan Fingerprint'),
+                    label: Text(_isScanning 
+                        ? 'Scanning with ${_selectedScannerType.name.toUpperCase()}...' 
+                        : 'Scan with ${_selectedScannerType.name.toUpperCase()}'),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -294,9 +378,8 @@ class _FingerprintScannerDemoState extends State<FingerprintScannerDemo> {
                 ),
               ],
             ),
-
             const SizedBox(height: 16),
-
+            
             if (_resultText.isNotEmpty)
               Card(
                 child: Padding(

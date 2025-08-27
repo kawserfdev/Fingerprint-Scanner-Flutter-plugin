@@ -8,7 +8,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_fingerprint_scanner:
+  fingerprint_android_scanner:
     path: ../
   cupertino_icons: ^1.0.2
 

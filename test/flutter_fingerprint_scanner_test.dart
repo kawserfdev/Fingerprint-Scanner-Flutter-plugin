@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:fingerprint_android_scanner/flutter_fingerprint_scanner.dart';
-import 'package:fingerprint_android_scanner/src/flutter_fingerprint_scanner_method_channel.dart';
 
 class MockFlutterFingerprintScannerPlatform
     with MockPlatformInterfaceMixin
@@ -52,7 +51,7 @@ class MockFlutterFingerprintScannerPlatform
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-
+  
   final FlutterFingerprintScannerPlatform initialPlatform = 
       FlutterFingerprintScannerPlatform.instance;
 
