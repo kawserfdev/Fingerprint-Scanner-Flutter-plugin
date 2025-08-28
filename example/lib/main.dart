@@ -39,7 +39,7 @@ class _FingerprintScannerDemoState extends State<FingerprintScannerDemo> {
   bool _isScanning = false;
   List<String> _availableDevices = [];
   Map<String, dynamic> _deviceInfo = {};
-  ScannerType _selectedScannerType = ScannerType.androidBiometric;
+  ScannerType _selectedScannerType = ScannerType.aratek;
   Uint8List? imageBytes;
 
   @override
