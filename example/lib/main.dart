@@ -187,8 +187,6 @@ class _FingerprintScannerDemoState extends State<FingerprintScannerDemo> {
 📱 Raw Data: ${result.rawData?.toString() ?? 'Not available'}
           ''';
           debugPrint("Scan Print: ${result.imageData}");
-          //imageBytes = base64Decode(result.imageData!);
-
           if (result.imageData != null) {
             imageBytes = decodeFingerprintImage(result.imageData!);
           }

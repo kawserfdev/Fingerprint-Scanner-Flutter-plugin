@@ -10,6 +10,9 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 import java.util.concurrent.Executor
 import kotlin.random.Random
+import android.graphics.Bitmap
+import android.graphics.Color
+import java.io.ByteArrayOutputStream
 
 class FingerprintManager(private val context: Context, private val activity: Activity) {
     
@@ -32,8 +35,9 @@ class FingerprintManager(private val context: Context, private val activity: Act
     fun getStatus(): String {
         return currentStatus
     }
-    
+    private var hasResponded = false
     fun scanFingerprint(callback: FingerprintCallback) {
+        hasResponded = false
         if (currentStatus != "ready") {
             callback.onError("Scanner not ready")
             return
@@ -47,12 +51,7 @@ class FingerprintManager(private val context: Context, private val activity: Act
         val executor: Executor = ContextCompat.getMainExecutor(context)
         biometricPrompt = BiometricPrompt(activity as FragmentActivity, executor,
             object : BiometricPrompt.AuthenticationCallback() {
-                override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
-                    super.onAuthenticationError(errorCode, errString)
-                    currentStatus = "ready"
-                    isScanning = false
-                    callback.onError("Authentication error: $errString")
-                }
+                
                 
                 override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
                     super.onAuthenticationSucceeded(result)
@@ -76,14 +75,27 @@ class FingerprintManager(private val context: Context, private val activity: Act
                             "userId" to result.cryptoObject?.let { "encrypted_user_data" }
                         )
                     )
-                    
+                     if (!hasResponded) {
+                    hasResponded = true
                     callback.onSuccess(fingerprintResult)
+                }
+                   
+                }
+
+                override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                    super.onAuthenticationError(errorCode, errString)
+                    currentStatus = "ready"
+                    isScanning = false
+                    if (!hasResponded) {
+                    hasResponded = true
+                    callback.onError("Authentication error: $errString")
+                }
                 }
                 
                 override fun onAuthenticationFailed() {
-                    super.onAuthenticationFailed()
+                    //super.onAuthenticationFailed()
                     // Don't change status on failed attempts, keep scanning
-                    callback.onError("Authentication failed. Please try again.")
+                   // callback.onError("Authentication failed. Please try again.")
                 }
             })
             
@@ -190,10 +202,29 @@ class FingerprintManager(private val context: Context, private val activity: Act
     }
     
     private fun generateMockImageData(): String {
-        // Generate mock base64 image data
-        val mockImageBytes = ByteArray(1024) { Random.nextInt(256).toByte() }
-        return Base64.encodeToString(mockImageBytes, Base64.DEFAULT)
+    // Create a 100x100 bitmap
+    val width = 100
+    val height = 100
+    val bmp = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+
+    // Fill it with random colors (or a simple pattern)
+    for (x in 0 until width) {
+        for (y in 0 until height) {
+            val r = Random.nextInt(256)
+            val g = Random.nextInt(256)
+            val b = Random.nextInt(256)
+            bmp.setPixel(x, y, Color.rgb(r, g, b))
+        }
     }
+
+    // Compress bitmap to PNG
+    val stream = ByteArrayOutputStream()
+    bmp.compress(Bitmap.CompressFormat.PNG, 100, stream)
+    val byteArray = stream.toByteArray()
+
+    // Encode as Base64
+    return Base64.encodeToString(byteArray, Base64.NO_WRAP)
+}
     
     private fun generateMockTemplateData(): String {
         // Generate mock template data
