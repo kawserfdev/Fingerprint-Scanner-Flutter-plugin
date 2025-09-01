@@ -599,8 +599,6 @@ class _FingerprintDemoPageState extends State<FingerprintDemoPage> {
         return Icons.fingerprint;
       case FingerprintDeviceType.aratek:
         return Icons.scanner;
-      case FingerprintDeviceType.alternative:
-        return Icons.touch_app;
       case FingerprintDeviceType.none:
         return Icons.error;
       default:
