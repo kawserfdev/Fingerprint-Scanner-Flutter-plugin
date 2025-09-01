@@ -10,3 +10,4 @@ export 'src/fingerprint_scanner.dart';
 export 'src/models/fingerprint_result.dart';
 export 'src/models/scanner_status.dart';
 export 'src/models/scanner_config.dart';
+export 'src/fingerprint_device_manager.dart';
