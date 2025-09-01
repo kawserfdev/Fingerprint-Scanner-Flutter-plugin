@@ -37,8 +37,13 @@ android {
         jvmTarget = '11'
     }
 
+    // lintOptions {
+    //     checkReleaseBuilds false
+    // }
+
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
+        main.jniLibs.srcDirs = ['src/main/jniLibs']
        // test.java.srcDirs += 'src/test/kotlin'
     }
 
@@ -54,4 +59,7 @@ dependencies {
     implementation 'androidx.biometric:biometric:1.1.0'
     implementation 'androidx.appcompat:appcompat:1.5.1'
     implementation 'androidx.core:core-ktx:1.9.0'
+    //implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation files('libs/AraBMApiDev.jar')
+    implementation files('libs/AraBMApiFp.jar')
 }

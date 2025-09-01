@@ -27,6 +27,9 @@ class FlutterFingerprintSdkPlugin : FlutterPlugin, MethodCallHandler, ActivityAw
     channel = MethodChannel(flutterPluginBinding.binaryMessenger, "flutter_fingerprint_scanner")
     channel.setMethodCallHandler(this)
     context = flutterPluginBinding.applicationContext
+    // channel = MethodChannel(flutterPluginBinding.binaryMessenger, "aratek_fingerprint")
+    //     channel.setMethodCallHandler(this)
+    //     context = flutterPluginBinding.applicationContext
   }
 
   override fun onMethodCall(@NonNull call: MethodCall, @NonNull result: Result) {

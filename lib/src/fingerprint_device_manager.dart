@@ -82,12 +82,8 @@ class FingerprintDeviceManager {
         return false;
       }
 
-      final result = await _biometricChannel.invokeMethod('getAvailableBiometrics');
-      if (result != null && result is List && result.isNotEmpty) {
-        print('Biometric types available: $result');
-        return true;
-      }
-      return false;
+      final result = await _biometricChannel.invokeMethod('isBiometricAvailable');
+      return result == true;
     } catch (e) {
       print('Biometric device check failed: $e');
       return false;
@@ -170,15 +166,15 @@ class FingerprintDeviceManager {
   static Future<Map<String, dynamic>> _authenticateWithBiometric(
       String reason, bool useErrorDialogs, bool stickyAuth) async {
     try {
-      final result = await _biometricChannel.invokeMethod('authenticate', {
-        'localizedFallbackTitle': reason,
-        'useErrorDialogs': useErrorDialogs,
-        'stickyAuth': stickyAuth,
-      });
+      final result = await _biometricChannel.invokeMethod('scanFingerprint');
+
+      if (result is Map) {
+        return Map<String, dynamic>.from(result)..['deviceType'] = 'biometric';
+      }
 
       return {
-        'success': result == true,
-        'error': result == true ? null : 'Biometric authentication failed',
+        'success': false,
+        'error': 'Invalid response from Biometric device',
         'deviceType': 'biometric'
       };
     } catch (e) {
