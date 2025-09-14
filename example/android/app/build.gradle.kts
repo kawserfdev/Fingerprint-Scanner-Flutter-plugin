@@ -84,6 +84,9 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+//     lintOptions {                                                                    │
+// │     checkReleaseBuilds false                                                       │
+// │   }
 }
 
 flutter {

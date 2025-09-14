@@ -2,7 +2,7 @@ package com.kawser.flutter_fingerprint_example
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
-import com.kawser.flutter_fingerprint.AratekFingerprintPlugin
+//import com.kawser.flutter_fingerprint.AratekFingerprintPlugin
 import com.kawser.flutter_fingerprint.FlutterFingerprintSdkPlugin
 //import com.kawser.flutter_fingerprint.AlternativeFingerprintPlugin
 
@@ -12,7 +12,7 @@ class MainActivity: FlutterFragmentActivity() {
         super.configureFlutterEngine(flutterEngine)
         
         // Register the Aratek plugin
-        flutterEngine.plugins.add(AratekFingerprintPlugin())
+        //flutterEngine.plugins.add(AratekFingerprintPlugin())
         
         // Register alternative fingerprint plugin
         flutterEngine.plugins.add(FlutterFingerprintSdkPlugin())
