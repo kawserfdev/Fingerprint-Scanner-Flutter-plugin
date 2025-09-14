@@ -42,10 +42,12 @@ android {
     // }
 
     sourceSets {
-        main.java.srcDirs += 'src/main/kotlin'
-        main.jniLibs.srcDirs = ['src/main/jniLibs']
-       // test.java.srcDirs += 'src/test/kotlin'
+    main {
+        java.srcDirs += 'src/main/kotlin'
+        jniLibs.srcDirs = ['src/main/jniLibs']
+        //libs.srcDirs += ["$rootDir/libs"]
     }
+}
 
     defaultConfig {
         minSdkVersion 21
@@ -59,7 +61,8 @@ dependencies {
     implementation 'androidx.biometric:biometric:1.1.0'
     implementation 'androidx.appcompat:appcompat:1.5.1'
     implementation 'androidx.core:core-ktx:1.9.0'
-    //implementation fileTree(dir: 'libs', include: ['*.jar'])
-    implementation files('libs/AraBMApiDev.jar')
-    implementation files('libs/AraBMApiFp.jar')
+
+    // Use projectDir so it always points to the plugin's android/libs folder
+    // implementation files("${projectDir}/libs/AraBMApiDev.jar")
+    // implementation files("${projectDir}/libs/AraBMApiFp.jar")
 }
