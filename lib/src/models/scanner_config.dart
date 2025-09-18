@@ -24,7 +24,8 @@ class ScannerConfig extends Equatable {
   final int? imageDpi;
   
   /// Scanner device type/vendor
-  final ScannerType scannerType;
+  //final ScannerType scannerType;
+  final String? scannerType;
   
   /// Additional vendor-specific options
   final Map<String, dynamic>? vendorOptions;
@@ -37,7 +38,7 @@ class ScannerConfig extends Equatable {
     this.imageWidth,
     this.imageHeight,
     this.imageDpi,
-    this.scannerType = ScannerType.auto,
+    this.scannerType,
     this.vendorOptions,
   });
 
@@ -51,7 +52,7 @@ class ScannerConfig extends Equatable {
       imageWidth: map['imageWidth'],
       imageHeight: map['imageHeight'],
       imageDpi: map['imageDpi'],
-      scannerType: ScannerTypeExtension.fromString(map['scannerType'] ?? 'auto'),
+      scannerType: map['scannerType'], // ScannerTypeExtension.fromString(map['scannerType'] ?? 'auto'),
       vendorOptions: map['vendorOptions'],
     );
   }
@@ -66,7 +67,7 @@ class ScannerConfig extends Equatable {
       'imageWidth': imageWidth,
       'imageHeight': imageHeight,
       'imageDpi': imageDpi,
-      'scannerType': scannerType.name,
+      'scannerType': scannerType,
       'vendorOptions': vendorOptions,
     };
   }
@@ -79,7 +80,7 @@ class ScannerConfig extends Equatable {
     int? imageWidth,
     int? imageHeight,
     int? imageDpi,
-    ScannerType? scannerType,
+    String? scannerType,
     Map<String, dynamic>? vendorOptions,
   }) {
     return ScannerConfig(
